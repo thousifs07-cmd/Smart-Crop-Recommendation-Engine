@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OptiCrop | Smart Agricultural Optimization Engine</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome for Premium Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Custom Style Sheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <!-- Top Premium Navigation -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fa-solid fa-leaf text-success me-2 animate-bounce"></i>
+                <span class="fw-bold tracking-wide">OPTICROP</span>
+                <span class="brand-subtitle text-uppercase">Optimization Engine</span>
+            </a>
+            <div class="d-flex align-items-center">
+                <span class="badge bg-success-glow text-success px-3 py-2 rounded-pill fw-semibold border border-success-20">
+                    <i class="fa-solid fa-circle-nodes me-2"></i>ML Production Engine
+                </span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container py-4">
+        <!-- Introduction Header -->
+        <div class="text-center mb-5 mt-2">
+            <h1 class="display-5 fw-extrabold text-white">Smart Crop Recommendation Engine</h1>
+            <p class="text-secondary max-w-2xl mx-auto">
+                Optimize your agricultural yield using advanced machine learning. Input soil nutrient profiles and ambient climatic parameters to identify the most suitable crop with high precision.
+            </p>
+        </div>
+
+        <!-- Dashboard Navigation Tabs -->
+        <ul class="nav nav-pills justify-content-center mb-5 gap-3" id="dashboardTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active px-4 py-2-5 rounded-pill fw-semibold shadow-sm" id="engine-tab" data-bs-toggle="pill" data-bs-target="#engine-pane" type="button" role="tab" aria-selected="true">
+                    <i class="fa-solid fa-microchip me-2"></i>Prediction Engine
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link px-4 py-2-5 rounded-pill fw-semibold shadow-sm" id="diagnostics-tab" data-bs-toggle="pill" data-bs-target="#diagnostics-pane" type="button" role="tab" aria-selected="false">
+                    <i class="fa-solid fa-chart-line me-2"></i>Data Insights & EDA
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link px-4 py-2-5 rounded-pill fw-semibold shadow-sm" id="history-tab" data-bs-toggle="pill" data-bs-target="#history-pane" type="button" role="tab" aria-selected="false">
+                    <i class="fa-solid fa-database me-2"></i>Prediction History
+                </button>
+            </li>
+        </ul>
+
+        <!-- Tab Content -->
+        <div class="tab-content" id="dashboardTabContent">
+            
+            <!-- SECTION 1: Prediction Engine -->
+            <div class="tab-pane fade show active" id="engine-pane" role="tabpanel" aria-labelledby="engine-tab" tabindex="0">
+                <div class="row g-4">
+                    <!-- Form Card (Left) -->
+                    <div class="col-lg-7">
+                        <div class="glass-card p-4 h-100">
+                            <div class="d-flex align-items-center mb-4">
+                                <span class="icon-circle bg-success-glow text-success me-3">
+                                    <i class="fa-solid fa-sliders"></i>
+                                </span>
+                                <div>
+                                    <h3 class="card-heading m-0">Soil & Climate Profile</h3>
+                                    <p class="card-subheading m-0 text-secondary">Input soil parameters and environmental constraints</p>
+                                </div>
+                            </div>
+                            
+                            <form id="predictionForm" class="needs-validation" novalidate>
+                                <!-- Soil Nutrients Section -->
+                                <div class="section-divider mb-3">
+                                    <span class="section-title-badge"><i class="fa-solid fa-flask me-2"></i>Soil Nutrients (NPK)</span>
+                                </div>
+                                <div class="row g-3 mb-4">
+                                    <div class="col-md-4">
+                                        <label for="N" class="form-label d-flex justify-content-between">
+                                            <span>Nitrogen (N)</span>
+                                            <span class="text-secondary fw-normal">mg/kg</span>
+                                        </label>
+                                        <div class="input-group">
+                                            <span class="input-group-text"><i class="fa-solid fa-n text-success"></i></span>
+                                            <input type="number" step="any" min="0" max="250" class="form-control" id="N" required placeholder="e.g. 90">
+                                        </div>
+                                        <div class="form-text-small">Leaves & foliage builder (0 - 250)</div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label for="P" class="form-label d-flex justify-content-between">
+                                            <span>Phosphorus (P)</span>
+                                            <span class="text-secondary fw-normal">mg/kg</span>
+                                        </label>
+                                        <div class="input-group">
+                                            <span class="input-group-text"><i class="fa-solid fa-p text-success"></i></span>
+                                            <input type="number" step="any" min="0" max="250" class="form-control" id="P" required placeholder="e.g. 42">
+                                        </div>
+                                        <div class="form-text-small">Roots & flowers maker (0 - 250)</div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label for="K" class="form-label d-flex justify-content-between">
+                                            <span>Potassium (K)</span>
+                                            <span class="text-secondary fw-normal">mg/kg</span>
+                                        </label>
+                                        <div class="input-group">
+                                            <span class="input-group-text"><i class="fa-solid fa-k text-success"></i></span>
+                                            <input type="number" step="any" min="0" max="300" class="form-control" id="K" required placeholder="e.g. 43">
+                                        </div>
+                                        <div class="form-text-small">Disease & defense helper (0 - 300)</div>
+                                    </div>
+                                </div>
+
+                                <!-- Climate Factors Section -->
+                                <div class="section-divider mb-3">
+                                    <span class="section-title-badge"><i class="fa-solid fa-cloud-sun me-2"></i>Climatic Factors</span>
+                                </div>
+                                <div class="row g-3 mb-4">
+                                    <div class="col-md-6">
+                                        <label for="temperature" class="form-label d-flex justify-content-between">
+                                            <span>Temperature</span>
+                                            <span class="text-secondary fw-normal">°C</span>
+                                        </label>
+                                        <div class="input-group">
+                                            <span class="input-group-text"><i class="fa-solid fa-temperature-three-quarters text-success"></i></span>
+                                            <input type="number" step="any" min="-10" max="60" class="form-control" id="temperature" required placeholder="e.g. 25.4">
+                                        </div>
+                                        <div class="form-text-small">Ambient air temperature (-10 - 60)</div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="humidity" class="form-label d-flex justify-content-between">
+                                            <span>Relative Humidity</span>
+                                            <span class="text-secondary fw-normal">%</span>
+                                        </label>
+                                        <div class="input-group">
+                                            <span class="input-group-text"><i class="fa-solid fa-droplet text-success"></i></span>
+                                            <input type="number" step="any" min="0" max="100" class="form-control" id="humidity" required placeholder="e.g. 82.0">
+                                        </div>
+                                        <div class="form-text-small">Air saturation percentage (0 - 100)</div>
+                                    </div>
+                                </div>
+
+                                <div class="row g-3 mb-4">
+                                    <div class="col-md-6">
+                                        <label for="ph" class="form-label d-flex justify-content-between">
+                                            <span>Soil pH Level</span>
+                                            <span class="text-secondary fw-normal">0.0 - 14.0</span>
+                                        </label>
+                                        <div class="input-group">
+                                            <span class="input-group-text"><i class="fa-solid fa-eye-dropper text-success"></i></span>
+                                            <input type="number" step="any" min="0" max="14" class="form-control" id="ph" required placeholder="e.g. 6.5">
+                                        </div>
+                                        <div class="form-text-small">Soil acidity or alkalinity (0 - 14)</div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="rainfall" class="form-label d-flex justify-content-between">
+                                            <span>Annual Rainfall</span>
+                                            <span class="text-secondary fw-normal">mm</span>
+                                        </label>
+                                        <div class="input-group">
+                                            <span class="input-group-text"><i class="fa-solid fa-cloud-showers-heavy text-success"></i></span>
+                                            <input type="number" step="any" min="0" max="1000" class="form-control" id="rainfall" required placeholder="e.g. 202.9">
+                                        </div>
+                                        <div class="form-text-small">Average rain volume (0 - 1000)</div>
+                                    </div>
+                                </div>
+
+                                <button type="submit" class="btn btn-success btn-lg w-100 py-3 rounded-3 fw-bold mt-2 shadow-sm text-uppercase tracking-wider">
+                                    <i class="fa-solid fa-magnifying-glass-chart me-2"></i>Analyze and Recommend
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Result Panel (Right) -->
+                    <div class="col-lg-5">
+                        <div class="glass-card p-4 h-100 d-flex flex-column justify-content-between relative-container overflow-hidden">
+                            <!-- Glowing Background Effect -->
+                            <div class="glow-sphere"></div>
+                            
+                            <div>
+                                <div class="d-flex align-items-center mb-4">
+                                    <span class="icon-circle bg-success-glow text-success me-3">
+                                        <i class="fa-solid fa-seedling"></i>
+                                    </span>
+                                    <div>
+                                        <h3 class="card-heading m-0">Recommendation Result</h3>
+                                        <p class="card-subheading m-0 text-secondary">Engine's optimal crop matching report</p>
+                                    </div>
+                                </div>
+
+                                <!-- Dynamic State 1: Awaiting Inputs -->
+                                <div id="state-placeholder" class="text-center py-5">
+                                    <img src="https://img.icons8.com/isometric-line/100/10B981/sprout.png" alt="soil check" class="opacity-40 mb-3 animate-pulse">
+                                    <h5 class="text-white fw-semibold">Awaiting Soil Profile</h5>
+                                    <p class="text-secondary px-4 text-sm-custom">
+                                        Please populate the environmental and nutrient parameters on the left panel, and click "Analyze and Recommend" to trigger our ML inference.
+                                    </p>
+                                </div>
+
+                                <!-- Dynamic State 2: Loading State -->
+                                <div id="state-loading" class="text-center py-5 d-none">
+                                    <div class="spinner-border text-success spinner-large mb-3" role="status">
+                                        <span class="visually-hidden">Loading...</span>
+                                    </div>
+                                    <h5 class="text-white fw-semibold">Analyzing Soils...</h5>
+                                    <p class="text-secondary text-sm-custom">Comparing soil properties against 2,200 environmental records using high-dimensional classification.</p>
+                                </div>
+
+                                <!-- Dynamic State 3: Successful Prediction -->
+                                <div id="state-result" class="d-none">
+                                    <div class="recommendation-badge-container text-center py-4 mb-4 rounded-3 border border-success-10">
+                                        <div class="text-success text-uppercase fw-bold letter-spacing-lg small mb-1">Recommended Crop</div>
+                                        <h2 id="recommended-crop" class="display-4 fw-black text-white m-0 tracking-tight">Rice</h2>
+                                    </div>
+
+                                    <div class="d-flex justify-content-between align-items-center mb-4 px-2">
+                                        <span class="fw-semibold text-secondary">Inference Confidence</span>
+                                        <span id="confidence-percentage" class="badge bg-success-glow text-success px-3 py-2 rounded-pill fw-bold fs-6">99.8%</span>
+                                    </div>
+
+                                    <!-- Tip Card -->
+                                    <div class="tip-card p-3 rounded-3 border border-success-20">
+                                        <div class="d-flex align-items-start">
+                                            <i class="fa-solid fa-lightbulb text-warning fs-5 me-3 mt-1"></i>
+                                            <div>
+                                                <h6 class="text-white fw-bold mb-1">Farming Strategy Tip</h6>
+                                                <p id="farming-tip" class="text-secondary text-sm-custom m-0 leading-relaxed">
+                                                    Rice requires continuous flooding (5-10 cm of water) and clayey soil for maximum yields. Optimize nitrogen applications.
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Dynamic State 4: Error State -->
+                                <div id="state-error" class="d-none">
+                                    <div class="alert alert-danger-custom p-4 rounded-3 text-center border border-danger-20">
+                                        <i class="fa-solid fa-triangle-exclamation text-danger display-6 mb-3"></i>
+                                        <h5 class="text-white fw-semibold">Validation Failure</h5>
+                                        <p id="error-message" class="text-secondary m-0 text-sm-custom">
+                                            Incorrect or out of boundary inputs. Check parameters and try again.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="card-footer-branding pt-4 border-top border-dark-10 text-center">
+                                <span class="text-secondary text-xxs-custom uppercase tracking-widest"><i class="fa-solid fa-shield-halved me-1"></i>OptiCrop Security Layer Sandbox</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION 2: Model Diagnostics & Visual Insights -->
+            <div class="tab-pane fade" id="diagnostics-pane" role="tabpanel" aria-labelledby="diagnostics-tab" tabindex="0">
+                <!-- Grid of Charts -->
+                <div class="row g-4">
+                    <!-- Chart 1 -->
+                    <div class="col-md-6">
+                        <div class="glass-card p-4">
+                            <div class="d-flex align-items-center mb-3">
+                                <span class="icon-circle bg-success-glow text-success me-3 small-circle">
+                                    <i class="fa-solid fa-chart-bar"></i>
+                                </span>
+                                <div>
+                                    <h5 class="card-heading-mid m-0">Model Accuracy Comparison</h5>
+                                    <p class="card-subheading m-0 text-secondary">Cross-evaluation test set scores</p>
+                                </div>
+                            </div>
+                            <div class="chart-wrapper text-center">
+                                <img src="/static/images/model_accuracy.png" alt="Model Accuracy Comparison Graph" class="img-fluid rounded-2 chart-image" onerror="this.src='https://placehold.co/600x300/121a14/f3f4f6?text=Run+train.py+to+generate+Accuracy+Chart';">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Chart 2 -->
+                    <div class="col-md-6">
+                        <div class="glass-card p-4">
+                            <div class="d-flex align-items-center mb-3">
+                                <span class="icon-circle bg-success-glow text-success me-3 small-circle">
+                                    <i class="fa-solid fa-list-ol"></i>
+                                </span>
+                                <div>
+                                    <h5 class="card-heading-mid m-0">Feature Importances</h5>
+                                    <p class="card-subheading m-0 text-secondary">Environmental weightings (Random Forest)</p>
+                                </div>
+                            </div>
+                            <div class="chart-wrapper text-center">
+                                <img src="/static/images/feature_importance.png" alt="Feature Importance Graph" class="img-fluid rounded-2 chart-image" onerror="this.src='https://placehold.co/600x300/121a14/f3f4f6?text=Run+train.py+to+generate+Importance+Chart';">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Chart 3 -->
+                    <div class="col-md-6">
+                        <div class="glass-card p-4">
+                            <div class="d-flex align-items-center mb-3">
+                                <span class="icon-circle bg-success-glow text-success me-3 small-circle">
+                                    <i class="fa-solid fa-table-cells"></i>
+                                </span>
+                                <div>
+                                    <h5 class="card-heading-mid m-0">Correlation Heatmap</h5>
+                                    <p class="card-subheading m-0 text-secondary">Inter-feature linear correlations</p>
+                                </div>
+                            </div>
+                            <div class="chart-wrapper text-center">
+                                <img src="/static/images/correlation_heatmap.png" alt="Correlation Heatmap" class="img-fluid rounded-2 chart-image" onerror="this.src='https://placehold.co/600x480/121a14/f3f4f6?text=Run+train.py+to+generate+Correlation+Heatmap';">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Chart 4 -->
+                    <div class="col-md-6">
+                        <div class="glass-card p-4">
+                            <div class="d-flex align-items-center mb-3">
+                                <span class="icon-circle bg-success-glow text-success me-3 small-circle">
+                                    <i class="fa-solid fa-chart-pie"></i>
+                                </span>
+                                <div>
+                                    <h5 class="card-heading-mid m-0">Crop Distribution</h5>
+                                    <p class="card-subheading m-0 text-secondary">Visual layout of records per crop class</p>
+                                </div>
+                            </div>
+                            <div class="chart-wrapper text-center">
+                                <img src="/static/images/crop_distribution.png" alt="Crop Distribution Graph" class="img-fluid rounded-2 chart-image" onerror="this.src='https://placehold.co/600x300/121a14/f3f4f6?text=Run+train.py+to+generate+Distribution+Chart';">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION 3: Live Predictions Log (SQLite) -->
+            <div class="tab-pane fade" id="history-pane" role="tabpanel" aria-labelledby="history-tab" tabindex="0">
+                <div class="glass-card p-4">
+                    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+                        <div class="d-flex align-items-center">
+                            <span class="icon-circle bg-success-glow text-success me-3">
+                                <i class="fa-solid fa-clock-rotate-left"></i>
+                            </span>
+                            <div>
+                                <h3 class="card-heading m-0">Recent Prediction Logs</h3>
+                                <p class="card-subheading m-0 text-secondary">Real-time SQLite database logs of crop inferences</p>
+                            </div>
+                        </div>
+                        <div>
+                            <a href="/export" class="btn btn-outline-success px-4 py-2 rounded-3 fw-semibold">
+                                <i class="fa-solid fa-file-csv me-2"></i>Export to CSV
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table table-dark table-hover custom-table align-middle">
+                            <thead>
+                                <tr>
+                                    <th>Timestamp</th>
+                                    <th>N</th>
+                                    <th>P</th>
+                                    <th>K</th>
+                                    <th>Temp (°C)</th>
+                                    <th>Humidity (%)</th>
+                                    <th>pH</th>
+                                    <th>Rainfall (mm)</th>
+                                    <th>Recommended Crop</th>
+                                    <th>Confidence</th>
+                                </tr>
+                            </thead>
+                            <tbody id="history-table-body">
+                                <tr>
+                                    <td colspan="10" class="text-center py-4 text-secondary">
+                                        <i class="fa-solid fa-circle-info me-2"></i>No historical predictions logged yet. Run a prediction to populate this log.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer py-5 text-center mt-5">
+        <div class="container">
+            <p class="text-secondary mb-1">OptiCrop: Smart Agricultural Production Optimization Engine</p>
+            <p class="text-muted text-xs-custom">Built using Flask, Python, Scikit-learn, and SQLite</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom Interaction Logic -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
